@@ -21027,6 +21027,10 @@ Optional:
                 - data_set_placeholder (required)
         - source_template (optional, block):
             - arn (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -50661,6 +50665,11 @@ EOT
       source_template = optional(object({
         arn = string
       }))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
